@@ -1,0 +1,36 @@
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { mkdir } from "node:fs/promises";
+const require = createRequire(resolve("frontend/package.json"));
+const { chromium } = require("@playwright/test");
+const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+await page.emulateMedia({ reducedMotion: "reduce" });
+const errors = [];
+page.on("pageerror", (error) => errors.push(error.message));
+await mkdir("docs/screenshots", { recursive: true });
+const base = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000";
+for (const [name, path] of [["home", "/"], ["studio", "/studio/modular-desk-organizer"], ["shop", "/shop"]]) {
+  await page.goto(base + path);
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(async () => { const images = Array.from(document.images); images.forEach((image) => { image.loading = "eager"; }); await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((done) => { image.onload = done; image.onerror = done; }))); });
+  if (name === "home") await page.screenshot({ path: "docs/screenshots/hero-desktop.png" });
+  await page.screenshot({ path: `docs/screenshots/${name}-desktop.png`, fullPage: true });
+  console.log(`${name}: ${await page.title()}`);
+}
+await page.setViewportSize({ width: 375, height: 850 });
+await page.goto(base);
+await page.waitForLoadState("networkidle");
+await page.evaluate(async () => { const images = Array.from(document.images); images.forEach((image) => { image.loading = "eager"; }); await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((done) => { image.onload = done; image.onerror = done; }))); });
+await page.screenshot({ path: "docs/screenshots/home-mobile.png", fullPage: true });
+await page.screenshot({ path: "docs/screenshots/hero-mobile.png" });
+const studio = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+studio.on("pageerror", (error) => errors.push(error.message));
+await studio.goto(base + "/studio/modular-desk-organizer");
+await studio.waitForLoadState("networkidle");
+await studio.locator(".studio-canvas canvas").waitFor();
+await studio.getByRole("button", { name: "Add your design to bag" }).waitFor();
+await studio.screenshot({ path: "docs/screenshots/studio-3d.png" });
+await studio.close();
+console.log(JSON.stringify({ pageErrors: errors }));
+await browser.close();
