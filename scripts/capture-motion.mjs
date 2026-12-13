@@ -9,6 +9,8 @@ const base = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000";
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   await page.goto(base);
+  await page.waitForLoadState("networkidle");
+  await expect.poll(() => page.locator(".hero-photo img").evaluate(image => image.complete && image.naturalWidth > 0)).toBeTruthy();
   await expect(page.locator(".hero-photo .motion-media")).toHaveCSS("transform", "none");
   await page.screenshot({ path: "docs/screenshots/hero-desktop.png" });
   const story = page.getByRole("region", { name: "The organizer, in detail" });

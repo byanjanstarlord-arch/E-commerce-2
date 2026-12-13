@@ -40,4 +40,3 @@ The brand, catalog, product prices, cart API, wishlist, configurator rules and c
 | Mobile — first sample | 85 | 100 | 100 | 66 | 2.69s | 0.00041 | 435ms |
 
 The mobile scores varied across the two samples. Both are retained, rather than reporting only the faster one. The latest script isolates profiles in fresh browsers. All measured CLS values are below 0.001; this is evidence of stable local layout, not a claim of universally zero shifts. Mobile LCP still exceeds 2.5s, and INP was not measured. See `verification.md` for performance context and the unchanged deployment limitations.
-
