@@ -19,7 +19,7 @@ The working local commerce slice is implemented. The catalog is served from Djan
 | Brief phase | Status |
 | --- | --- |
 | 1. Architecture and foundation | Implemented; installation, migrations, seed, type checking and build verified locally |
-| 2. Storefront and motion | Implemented with original concept imagery, GSAP/Lenis and reduced-motion support |
+| 2. Storefront and motion | Refined cinematic hero, editorial/image masks, scoped GSAP card effects, interactive organizer chapters, synchronized Lenis and live reduced-motion/touch fallbacks; see motion-audit.md |
 | 3. Catalog and product detail | Implemented; backend filters, search, sorting, detail, gallery, variants and wishlist |
 | 4. Customization studio | Implemented for the organizer; procedural 3D concept, fallback photo, validated prices, saves and cart editing |
 | 5. Cart and customer accounts | Implemented; persistent guest/session state, registration/login, recovery, profile, addresses and guest reconciliation |

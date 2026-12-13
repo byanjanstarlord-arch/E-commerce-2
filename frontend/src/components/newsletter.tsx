@@ -4,6 +4,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
 import { api } from "@/lib/api";
+import { EditorialHeading } from "@/components/animations/editorial-heading";
 import { useState } from "react";
 const schema = z.object({
   email: z.email("Enter a valid email address."),
@@ -21,11 +22,7 @@ export function Newsletter() {
     <section className="newsletter section" id="newsletter" data-reveal>
       <div>
         <span className="eyebrow">LETTERS FROM THE STUDIO</span>
-        <h2>
-          A little inspiration.
-          <br />
-          Every now and then.
-        </h2>
+        <EditorialHeading lines={["A little inspiration.", "Every now and then."]} />
         <p>New objects, thoughtful ideas, and a closer look at the studio.</p>
       </div>
       <form

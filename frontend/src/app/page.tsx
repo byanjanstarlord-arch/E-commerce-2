@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Layers3,
   SlidersHorizontal,
   PackageCheck,
   MoveUpRight,
@@ -13,6 +12,8 @@ import { ProductImage } from "@/components/ui/product-image";
 import { MagneticLink } from "@/components/ui/magnetic-link";
 import { Newsletter } from "@/components/newsletter";
 import { money } from "@/lib/format";
+import { EditorialHeading } from "@/components/animations/editorial-heading";
+import { ProductStory } from "@/components/products/product-story";
 import { HomeMotion } from "@/components/animations/motion";
 
 export default async function Home() {
@@ -26,14 +27,15 @@ export default async function Home() {
           <span className="eyebrow" data-hero-reveal>
             OBJECTS FOR INTENTIONAL LIVING
           </span>
-          <h1 data-hero-reveal>
-            Everyday objects.
-            <br />
-            <span>
-              Extraordinary
-              <br className="hero-break" /> by design.
-            </span>
-          </h1>
+          <EditorialHeading
+            as="h1"
+            hero
+            lines={[
+              "Everyday objects.",
+              { text: "Extraordinary", muted: true },
+              { text: "by design.", muted: true },
+            ]}
+          />
           <p data-hero-reveal>
             Thoughtfully crafted essentials for the spaces
             <br className="desktop-only" /> and moments that matter.
@@ -49,12 +51,14 @@ export default async function Home() {
         </div>
         <div className="hero-visual">
           <div className="hero-photo">
-            <ProductImage
-              src={hero?.images[0]?.url ?? ""}
-              alt="Olive modular organizer on a walnut base in afternoon sunlight"
-              priority
-              sizes="(max-width: 767px) 100vw, 58vw"
-            />
+            <div className="motion-media">
+              <ProductImage
+                src={hero?.images[0]?.url ?? ""}
+                alt="Olive modular organizer on a walnut base in afternoon sunlight"
+                priority
+                sizes="(max-width: 767px) 100vw, 58vw"
+              />
+            </div>
           </div>
           <div className="hero-caption">
             <div>
@@ -77,11 +81,7 @@ export default async function Home() {
       <section className="section collection-section" id="collection">
         <div className="section-heading" data-reveal>
           <div>
-            <h2>
-              Good things.
-              <br />
-              For your everyday.
-            </h2>
+            <EditorialHeading lines={["Good things.", "For your everyday."]} />
             <p>A considered collection. A place for everything.</p>
           </div>
           <Link className="text-link" href="/shop">
@@ -96,63 +96,13 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      {hero && (
-        <section className="signature section" data-reveal>
-          <div className="signature-visual">
-            <div className="signature-image">
-              <ProductImage
-                src={hero.images[0]?.url ?? ""}
-                alt="Walnut base and olive organizer modules, development concept"
-                sizes="(max-width: 767px) 100vw, 55vw"
-              />
-            </div>
-            <div className="signature-caption">A home for your everyday essentials.</div>
-          </div>
-          <div className="signature-copy">
-            <span className="eyebrow">OUR SIGNATURE OBJECT</span>
-            <h2>
-              Less clutter.
-              <br />
-              More clarity.
-            </h2>
-            <p>
-              A cup, a tray, a place to pause. Our Modular Desk Organizer brings a little intention
-              to your workspace.
-            </p>
-            <div className="signature-features">
-              <div>
-                <Layers3 size={22} strokeWidth={1.3} />
-                <span>
-                  One system.
-                  <br />
-                  Endless rearrangements.
-                </span>
-              </div>
-              <div>
-                <SlidersHorizontal size={22} strokeWidth={1.3} />
-                <span>
-                  Your materials.
-                  <br />
-                  Your point of view.
-                </span>
-              </div>
-            </div>
-            <Link className="text-link" href={`/products/${hero.slug}`}>
-              Meet the organizer <ArrowUpRight size={17} />
-            </Link>
-          </div>
-        </section>
-      )}
+      {hero && <ProductStory product={hero} />}
       <section className="studio-promo section" data-reveal>
         <div className="studio-promo-copy">
           <span className="studio-symbol" aria-hidden="true">
             <SlidersHorizontal size={30} strokeWidth={1} />
           </span>
-          <h2>
-            Designed by us.
-            <br />
-            Made yours.
-          </h2>
+          <EditorialHeading lines={["Designed by us.", "Made yours."]} />
           <p>
             A different shade. A thoughtful arrangement.
             <br />
@@ -162,12 +112,14 @@ export default async function Home() {
             Start customizing <ArrowUpRight size={18} />
           </Link>
         </div>
-        <div className="studio-promo-visual">
-          <ProductImage
-            src="/images/bundle.webp"
-            alt="A coordinated collection of olive, walnut and aluminum workspace objects"
-            sizes="(max-width: 767px) 100vw, 50vw"
-          />
+        <div className="studio-promo-visual" data-image-mask data-parallax>
+          <div className="motion-media">
+            <ProductImage
+              src="/images/bundle.webp"
+              alt="A coordinated collection of olive, walnut and aluminum workspace objects"
+              sizes="(max-width: 767px) 100vw, 50vw"
+            />
+          </div>
           <div className="studio-color-caption">
             <span className="color-dot" style={{ background: "#73785C" }} />
             <span className="color-dot" style={{ background: "#D7CCBC" }} />
@@ -177,7 +129,7 @@ export default async function Home() {
         </div>
       </section>
       <section className="section category-section" data-reveal>
-        <h2>Find your kind of object.</h2>
+        <EditorialHeading lines={["Find your kind of object."]} />
         <div className="category-links">
           {categories.map((category, index) => (
             <Link href={`/shop?category=${category.slug}`} key={category.slug}>
@@ -190,11 +142,7 @@ export default async function Home() {
       </section>
       <section className="philosophy section" data-reveal>
         <span className="eyebrow">A LITTLE MORE INTENTION</span>
-        <h2>
-          Not more things.
-          <br />
-          More thoughtful things.
-        </h2>
+        <EditorialHeading lines={["Not more things.", "More thoughtful things."]} />
         <div className="philosophy-points">
           <div>
             <h3>Form with purpose</h3>
@@ -212,7 +160,7 @@ export default async function Home() {
       </section>
       <section className="section small-edit" data-reveal>
         <div className="section-heading">
-          <h2>A few more possibilities.</h2>
+          <EditorialHeading lines={["A few more possibilities."]} />
           <Link className="text-link" href="/shop">
             Find your next object <ArrowUpRight size={17} />
           </Link>
@@ -227,20 +175,18 @@ export default async function Home() {
         </div>
       </section>
       <section className="brand-story section" data-reveal>
-        <div className="story-image">
-          <ProductImage
-            src="/images/mat.webp"
-            alt="A calm workspace with a felt mat and softly lit materials"
-            sizes="(max-width: 767px) 100vw, 50vw"
-          />
+        <div className="story-image" data-image-mask data-parallax>
+          <div className="motion-media">
+            <ProductImage
+              src="/images/mat.webp"
+              alt="A calm workspace with a felt mat and softly lit materials"
+              sizes="(max-width: 767px) 100vw, 50vw"
+            />
+          </div>
         </div>
         <div className="story-copy">
           <PackageCheck size={28} strokeWidth={1} />
-          <h2>
-            The objects we keep
-            <br />
-            shape the way we live.
-          </h2>
+          <EditorialHeading lines={["The objects we keep", "shape the way we live."]} />
           <p>
             Objectory began with a simple thought: the things around us should be as considered as
             the lives we want to lead.

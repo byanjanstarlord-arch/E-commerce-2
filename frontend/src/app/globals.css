@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
   --ivory: #f8f6f1;
@@ -21,6 +22,7 @@
 }
 html {
   scroll-padding-top: 110px;
+  scrollbar-gutter: stable;
 }
 html[data-modal="true"] {
   overflow: hidden;
@@ -316,7 +318,7 @@ svg {
   margin: 27px 0 25px;
   line-height: 1.04;
 }
-.hero-copy h1 span {
+.hero-copy h1 .muted-heading {
   color: var(--olive);
 }
 .hero-break {
@@ -426,10 +428,6 @@ svg {
 }
 .product-card-image img {
   object-fit: cover;
-  transition: transform 0.8s var(--ease);
-}
-.product-card:hover .product-card-image img {
-  transform: scale(1.045);
 }
 .save-button {
   position: absolute;
@@ -2457,4 +2455,159 @@ svg {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Line masks are rendered on the server; animation never changes text metrics. */
+.motion-line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.13em;
+  margin-block: -0.13em;
+}
+.motion-line-inner {
+  display: block;
+}
+.motion-media {
+  position: absolute;
+  inset: -6%;
+}
+.motion-media img {
+  object-fit: cover;
+}
+.card-media {
+  position: absolute;
+  inset: -6px;
+}
+.card-alternate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.gallery-media {
+  position: absolute;
+  inset: 0;
+}
+.product-story {
+  align-items: start;
+  gap: clamp(40px, 6vw, 90px);
+}
+.story-sticky {
+  position: sticky;
+  top: 125px;
+  min-width: 0;
+}
+.story-sticky h2 {
+  margin: 15px 0 25px;
+}
+.story-photo-frame {
+  aspect-ratio: 1.5;
+  max-height: max(220px, calc(100svh - 390px));
+}
+.story-photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.story-photo[data-current="true"] {
+  opacity: 1;
+}
+.story-sticky > .text-link {
+  margin-top: 12px;
+}
+.story-narrative {
+  min-width: 0;
+}
+.story-chapter-nav {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+}
+.story-chapter-nav button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+.story-chapter-nav button span {
+  font-size: 9px;
+}
+.story-chapter-nav button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--olive);
+}
+.story-chapter {
+  min-height: clamp(280px, 38vh, 400px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+  padding: 40px 0;
+}
+.story-chapter:last-child {
+  border-bottom: 0;
+}
+.story-chapter h3 {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+.story-chapter p {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 340px;
+}
+.story-chapter .text-link {
+  margin-top: 25px;
+}
+@media (max-width: 1023px) {
+  .product-story {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .story-sticky {
+    position: static;
+  }
+  .story-photo-frame {
+    aspect-ratio: 1.4;
+    max-height: none;
+  }
+  .story-chapter-nav {
+    gap: clamp(15px, 4vw, 35px);
+  }
+  .story-chapters {
+    display: grid;
+  }
+  .story-chapter {
+    grid-area: 1 / 1;
+    min-height: 250px;
+    border: 0;
+    visibility: hidden;
+    padding: 30px 0 0;
+    justify-content: flex-start;
+  }
+  .story-chapter[data-active="true"] {
+    visibility: visible;
+  }
+  .story-chapter h3 {
+    font-size: 34px;
+  }
+  .story-chapter p {
+    max-width: 520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-line {
+    overflow: visible;
+  }
+}
+.quick-add[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: wait;
 }

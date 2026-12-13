@@ -26,7 +26,7 @@ export function Header() {
       </div>
       <header className="header">
         <Link href="/" aria-label="Objectory Studio home" className="wordmark">
-          OBJECTORY<span>STUDIO</span>
+          OBJECTORY <span>STUDIO</span>
         </Link>
         <nav aria-label="Main navigation">
           {links.map((link) => (
@@ -59,7 +59,7 @@ export function Header() {
             onClick={() => open("cart")}
           >
             <ShoppingBag size={19} strokeWidth={1.5} />
-            <span className="bag-label">Bag</span>
+            <span className="bag-label">Bag</span>{" "}
             <span className="bag-count">{cart?.count ?? 0}</span>
           </button>
           <button

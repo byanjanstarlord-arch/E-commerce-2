@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Heart, Plus, Minus } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
@@ -7,8 +7,11 @@ import { ProductImage } from "@/components/ui/product-image";
 import { useAddToCart, useWishlist, useToggleWishlist } from "@/hooks/use-commerce";
 import { money } from "@/lib/format";
 import type { Product } from "@/types/commerce";
+import { EditorialHeading } from "@/components/animations/editorial-heading";
+import { gsap, useGSAP, motionAllowed } from "@/lib/motion";
 
 export function ProductDetail({ product }: { product: Product }) {
+  const scope = useRef<HTMLDivElement>(null);
   const [variantId, setVariantId] = useState(
     product.variants.find((v) => v.active && v.stock > 0)?.id ?? product.variants[0]?.id,
   );
@@ -21,20 +24,59 @@ export function ProductDetail({ product }: { product: Product }) {
   const { data: wishlist } = useWishlist();
   const saved = wishlist?.some((p) => p.id === product.id) ?? false;
   const image = product.images[imageIndex];
+  useGSAP(
+    () => {
+      const match = gsap.matchMedia();
+      match.add(motionAllowed, () => {
+        gsap.from(".motion-line-inner", {
+          yPercent: 24,
+          opacity: 0.85,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      });
+      return () => match.revert();
+    },
+    { scope },
+  );
+  useGSAP(
+    () => {
+      const match = gsap.matchMedia();
+      match.add(motionAllowed, () => {
+        gsap.fromTo(
+          ".gallery-media",
+          { scale: 1.025, opacity: 0.85, clipPath: "inset(0 0 8% 0)" },
+          {
+            scale: 1,
+            opacity: 1,
+            clipPath: "inset(0 0 0% 0)",
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform,opacity,clipPath",
+          },
+        );
+      });
+      return () => match.revert();
+    },
+    { scope, dependencies: [imageIndex], revertOnUpdate: true },
+  );
   return (
-    <div className="product-detail-grid">
+    <div className="product-detail-grid" ref={scope}>
       <div className="product-gallery">
         <button
           className="product-gallery-main"
           aria-label={`Enlarge ${product.name} image`}
           onClick={() => setZoom(true)}
         >
-          <ProductImage
-            src={image?.url ?? ""}
-            alt={image?.alt ?? product.name}
-            priority
-            sizes="(max-width: 767px) 100vw, 50vw"
-          />
+          <span className="gallery-media">
+            <ProductImage
+              src={image?.url ?? ""}
+              alt={image?.alt ?? product.name}
+              priority
+              sizes="(max-width: 767px) 100vw, 50vw"
+            />
+          </span>
         </button>
         <p className="gallery-hint">Select the image for a closer look. Concept photography.</p>
         {product.images.length > 1 && (
@@ -59,7 +101,7 @@ export function ProductDetail({ product }: { product: Product }) {
       </div>
       <div className="product-purchase">
         <span className="eyebrow">{product.category.name.toUpperCase()}</span>
-        <h1>{product.name}</h1>
+        <EditorialHeading as="h1" lines={[product.name]} />
         <p className="product-description">{product.description}</p>
         <div className="product-detail-price">
           {money(Number(product.price) + Number(variant?.price_delta ?? 0))}

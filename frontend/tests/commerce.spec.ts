@@ -155,6 +155,8 @@ test("responsive widths, mobile navigation, reduced motion and accessibility", a
     // Dynamic route metadata streams with the page; audit the settled document.
     await expect(page).toHaveTitle(/OBJECTORY STUDIO/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    // Price validation changes disabled-control styles; audit its settled state.
+    if (path.startsWith("/studio/")) await expect(page.getByRole("button", { name: "Save this configuration" })).toBeEnabled();
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     expect(result.violations, `${path}: ${JSON.stringify(result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })))}`).toEqual([]);
   }
